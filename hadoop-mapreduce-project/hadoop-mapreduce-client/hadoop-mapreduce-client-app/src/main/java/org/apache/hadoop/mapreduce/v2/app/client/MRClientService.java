@@ -295,7 +295,7 @@ public class MRClientService extends AbstractService implements ClientService {
       JobId jobId = request.getJobId();
       UserGroupInformation callerUGI = UserGroupInformation.getCurrentUser();
       String message = "Kill job " + jobId + " received from " + callerUGI
-          + " at " + Server.getRemoteAddress();
+          + " at " + Server.remoteAddress();
       LOG.info(message);
       verifyAndGetJob(jobId, JobACL.MODIFY_JOB, false);
       appContext.getEventHandler().handle(
@@ -314,7 +314,7 @@ public class MRClientService extends AbstractService implements ClientService {
       TaskId taskId = request.getTaskId();
       UserGroupInformation callerUGI = UserGroupInformation.getCurrentUser();
       String message = "Kill task " + taskId + " received from " + callerUGI
-          + " at " + Server.getRemoteAddress();
+          + " at " + Server.remoteAddress();
       LOG.info(message);
       verifyAndGetTask(taskId, JobACL.MODIFY_JOB);
       appContext.getEventHandler().handle(
@@ -332,7 +332,7 @@ public class MRClientService extends AbstractService implements ClientService {
       UserGroupInformation callerUGI = UserGroupInformation.getCurrentUser();
       String message = "Kill task attempt " + taskAttemptId
           + " received from " + callerUGI + " at "
-          + Server.getRemoteAddress();
+          + Server.remoteAddress();
       LOG.info(message);
       verifyAndGetAttempt(taskAttemptId, JobACL.MODIFY_JOB);
       appContext.getEventHandler().handle(
@@ -365,7 +365,7 @@ public class MRClientService extends AbstractService implements ClientService {
       UserGroupInformation callerUGI = UserGroupInformation.getCurrentUser();
       String message = "Fail task attempt " + taskAttemptId
           + " received from " + callerUGI + " at "
-          + Server.getRemoteAddress();
+          + Server.remoteAddress();
       LOG.info(message);
       verifyAndGetAttempt(taskAttemptId, JobACL.MODIFY_JOB);
       appContext.getEventHandler().handle(
@@ -409,7 +409,7 @@ public class MRClientService extends AbstractService implements ClientService {
     public GetDelegationTokenResponse getDelegationToken(
         GetDelegationTokenRequest request) throws IOException {
       throw new IOException("MR AM not authorized to issue delegation" +
-      		" token");
+          " token");
     }
 
     @Override
